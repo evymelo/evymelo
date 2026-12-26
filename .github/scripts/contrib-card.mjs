@@ -1,6 +1,7 @@
-// Gera um card SVG de contribuições (467x195, mesmo tamanho do card de stats).
+// Gera o card de contribuições (480x200), em versão clara e escura (<saida>.svg e <saida>-dark.svg).
 // Uso: node contrib-card.mjs <usuario> <arquivo-saida.svg> [contributions.html local]
 import { writeFileSync, readFileSync } from "node:fs";
+import { TEMAS, flor, olho, svg, txt, mista } from "./base.mjs";
 
 const [user = "evymelo", out = "dist/contrib-card.svg", localHtml] = process.argv.slice(2);
 const WEEKS = 26;
@@ -38,44 +39,28 @@ const max = Math.max(1, ...recent.map((w) => w.n));
 const best = Math.max(0, ...recent.map((w) => w.n));
 const activeWeeks = recent.filter((w) => w.n > 0).length;
 
-const W = 467, H = 195, X0 = 25, X1 = 442, Y0 = 62, Y1 = 158;
+const W = 480, H = 200, X0 = 26, X1 = 454, Y0 = 92, Y1 = 162;
 const slot = (X1 - X0) / recent.length, bw = Math.max(4, slot - 5);
 const months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-const font = `'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif`;
 
-let bars = "", labels = "", lastMonth = -1;
-recent.forEach((w, i) => {
-  const x = X0 + i * slot + (slot - bw) / 2;
-  const h = w.n === 0 ? 3 : Math.max(6, ((Y1 - Y0) * w.n) / max);
-  const lvl = w.n === 0 ? 0 : Math.min(4, 1 + Math.floor((3.999 * w.n) / max));
-  bars += `<rect class="b" style="animation-delay:${(i * 0.04).toFixed(2)}s" x="${x.toFixed(1)}" y="${(Y1 - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${C.bars[lvl]}"><title>${w.n} na semana de ${w.start.getUTCDate()}/${w.start.getUTCMonth() + 1}</title></rect>`;
-  const m = w.start.getUTCMonth();
-  if (m !== lastMonth && i < recent.length - 1) {
-    labels += `<text x="${x.toFixed(1)}" y="176" class="m">${months[m]}</text>`;
-    lastMonth = m;
-  }
-});
-
-const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${total} contribuições no último ano">
-<style>
-.t{font:600 18px ${font};fill:${C.title}}
-.s{font:400 12px ${font};fill:${C.text}}
-.k{font:700 12px ${font};fill:${C.title}}
-.m{font:400 10px ${font};fill:${C.soft}}
-.b{transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.3,1.4,.5,1) both}
-.h{animation:beat 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-@media (prefers-reduced-motion:reduce){.b,.h{animation:none}}
-</style>
-<rect x="0.5" y="0.5" rx="12" width="${W - 1}" height="${H - 1}" fill="${C.bg}" stroke="${C.border}"/>
-<text x="${X0}" y="35" class="t">minhas contribuições</text>
-<text x="${X1}" y="35" text-anchor="end" class="h" style="font:16px ${font}">💗</text>
-<text x="${X0}" y="53" class="s"><tspan class="k">${total}</tspan> no último ano · <tspan class="k">${activeWeeks}</tspan> de ${recent.length} semanas ativas · melhor semana: <tspan class="k">${best}</tspan></text>
-<line x1="${X0}" x2="${X1}" y1="${Y1 + 0.5}" y2="${Y1 + 0.5}" stroke="${C.border}"/>
-${bars}
-${labels}
-</svg>`;
-
-writeFileSync(out, svg);
+for (const t of ["light", "dark"]) {
+  const T = TEMAS[t];
+  let corpo = flor(446, 34, 17, { gira: true }) + olho(X0, 34, "Contribuições", T.suave, 11) +
+    mista(X0, 66, 21, [[String(total), "ital", T.destaque], [" no último ano", "serif", T.texto]]) +
+    txt(X1, 66, `${activeWeeks} de ${recent.length} semanas ativas`, 13, T.suave, "sansb", { a: "e" });
+  let ultimo = -1, fim = -99;
+  recent.forEach((w, i) => {
+    const x = X0 + i * slot + (slot - bw) / 2;
+    const h = w.n === 0 ? 3 : Math.max(8, ((Y1 - Y0) * w.n) / max);
+    const nivel = w.n === 0 ? 0 : Math.min(4, 1 + Math.floor((3.999 * w.n) / max));
+    corpo += `<rect class="sobe" style="animation-delay:${(i * 0.04).toFixed(2)}s" x="${x.toFixed(1)}" y="${(Y1 - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(5, h / 2)}" fill="${T.barras[nivel]}"${w.n ? "" : ' opacity=".7"'}/>`;
+    const m = w.start.getUTCMonth();
+    if (m !== ultimo && i < recent.length - 1) {
+      const proximo = recent[i + 1].start.getUTCMonth();
+      if (proximo === m && x - fim > 30) { corpo += txt(x, 182, months[m], 11, T.suave, "sansb"); fim = x; }
+      ultimo = m;
+    }
+  });
+  writeFileSync(t === "light" ? out : out.replace(/\.svg$/, "-dark.svg"), svg(W, H, corpo, { t, papel: T.papel2, alt: `${total} contribuições no último ano` }));
+}
 console.log(`ok: ${total} contribuições, ${recent.length} semanas -> ${out}`);

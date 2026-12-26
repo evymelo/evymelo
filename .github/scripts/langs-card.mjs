@@ -1,6 +1,7 @@
-// Gera um card SVG de linguagens (467x195, mesmo tamanho e fontes dos outros cards).
+// Gera o card de linguagens (480x200), em versão clara e escura (<saida>.svg e <saida>-dark.svg).
 // Uso: node langs-card.mjs <usuario> <arquivo-saida.svg>   (usa GITHUB_TOKEN se existir)
 import { writeFileSync } from "node:fs";
+import { TEMAS, flor, mista, olho, svg, txt } from "./base.mjs";
 
 const [user = "evymelo", out = "dist/langs-card.svg"] = process.argv.slice(2);
 const MAX = 6;
@@ -28,39 +29,22 @@ if (list.length > MAX) {
   list = [...list.slice(0, MAX - 1), { name: "outras", pct: rest }];
 }
 
-const W = 467, H = 195, X0 = 25, X1 = 442;
-const font = `'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif`;
-let x = X0, bar = "";
-list.forEach((l, i) => {
-  const w = ((X1 - X0) * l.pct) / 100;
-  bar += `<rect class="seg" style="animation-delay:${(i * 0.12).toFixed(2)}s" x="${x.toFixed(1)}" y="56" width="${Math.max(w, 1).toFixed(1)}" height="10" fill="${C.langs[i]}"/>`;
-  x += w;
-});
-const colW = (X1 - X0) / 2;
-const items = list.map((l, i) => {
-  const cx = X0 + (i % 2) * colW, cy = 98 + Math.floor(i / 2) * 28;
-  return `<g class="it" style="animation-delay:${(0.3 + i * 0.08).toFixed(2)}s"><circle cx="${cx + 6}" cy="${cy - 4}" r="5" fill="${C.langs[i]}"/><text x="${cx + 18}" y="${cy}" class="l">${l.name}</text><text x="${cx + colW - 14}" y="${cy}" text-anchor="end" class="p">${l.pct.toFixed(1).replace(".", ",")}%</text></g>`;
-}).join("");
-
-const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="linguagens favoritas">
-<style>
-.t{font:600 18px ${font};fill:${C.title}}
-.l{font:600 14px ${font};fill:${C.text}}
-.p{font:400 13px ${font};fill:${C.soft}}
-.seg{animation:fill .8s ease-out both;transform-box:fill-box;transform-origin:left}
-.it{animation:show .5s ease-out both}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes show{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.seg,.it{animation:none}}
-</style>
-<rect x="0.5" y="0.5" rx="12" width="${W - 1}" height="${H - 1}" fill="${C.bg}" stroke="${C.border}"/>
-<text x="${X0}" y="35" class="t">linguagens favoritas</text>
-<text x="${X1}" y="35" text-anchor="end" style="font:16px ${font}">🎀</text>
-<clipPath id="r"><rect x="${X0}" y="56" width="${X1 - X0}" height="10" rx="5"/></clipPath>
-<rect x="${X0}" y="56" width="${X1 - X0}" height="10" rx="5" fill="${C.track}"/>
-<g clip-path="url(#r)">${bar}</g>
-${items}
-</svg>`;
-
-writeFileSync(out, svg);
+const W = 480, H = 200, X0 = 26, X1 = 454, col = (X1 - X0) / 2;
+for (const t of ["light", "dark"]) {
+  const T = TEMAS[t];
+  let x = X0, barra = "";
+  list.forEach((l, i) => {
+    const w = ((X1 - X0) * l.pct) / 100;
+    barra += `<rect class="enche" style="animation-delay:${(i * 0.1).toFixed(1)}s" x="${x.toFixed(1)}" y="82" width="${Math.max(w, 1).toFixed(1)}" height="10" fill="${T.series[i]}"/>`;
+    x += w;
+  });
+  const itens = list.map((l, i) => {
+    const cx = X0 + (i % 2) * (col + 10), cy = 122 + Math.floor(i / 2) * 26;
+    return `<circle cx="${cx + 5}" cy="${cy - 5}" r="5" fill="${T.series[i]}" stroke="${T.texto}" stroke-opacity=".3"/>` + txt(cx + 18, cy, l.name, 14.5, T.texto, "sansb") + txt(cx + col - 10, cy, l.pct.toFixed(1).replace(".", ",") + "%", 13.5, T.suave, "sansb", { a: "e" });
+  }).join("");
+  writeFileSync(t === "light" ? out : out.replace(/\.svg$/, "-dark.svg"), svg(W, H, flor(446, 34, 17, { gira: true }) + olho(X0, 34, "Linguagens", T.suave, 11) +
+    mista(X0, 66, 21, [["A ", "serif", T.texto], ["paleta", "ital", T.destaque], [" do meu código", "serif", T.texto]]) +
+    `<clipPath id="r"><rect x="${X0}" y="82" width="${X1 - X0}" height="10" rx="5"/></clipPath><g clip-path="url(#r)"><rect x="${X0}" y="82" width="${X1 - X0}" height="10" fill="${T.trilho}"/>${barra}</g>` + itens,
+    { t, papel: T.papel2, alt: "linguagens mais usadas" }));
+}
 console.log(`ok: ${list.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(", ")} -> ${out}`);
