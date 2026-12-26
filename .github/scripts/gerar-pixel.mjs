@@ -118,8 +118,8 @@ const CSS = `.fl{animation:fl 2.4s steps(3) infinite alternate}@keyframes fl{to{
 .hp{animation:hp .9s steps(2) infinite alternate}@keyframes hp{to{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.pt{opacity:1}}`;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const save = (name, W, H, layers, title, k = 3) => writeFileSync(new URL(name + ".svg", OUT),
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${W * k}" height="${H * k}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img"><title>${esc(title)}</title>${layers.some((l) => l.cls) ? `<style>${CSS}</style>` : ""}${layers.map((l) => l.svg()).join("")}</svg>`);
+const save = (name, W, H, layers, title, k = 3, y0 = 0) => writeFileSync(new URL(name + ".svg", OUT),
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${W * k}" height="${H * k}" viewBox="0 ${y0} ${W} ${H}" shape-rendering="crispEdges" role="img"><title>${esc(title)}</title>${layers.some((l) => l.cls) ? `<style>${CSS}</style>` : ""}${layers.map((l) => l.svg()).join("")}</svg>`);
 
 /* ---------- paletas ---------- */
 const T = {
@@ -148,37 +148,38 @@ const tree = (L, x, base, r) => {
   L.disc(Math.round(x - r * 0.3), Math.round(cy - r * 0.4), Math.round(R * 0.6), "#ffb6c9");
   for (let i = 0; i < r; i++) L.px(x - r + ((i * 7) % (2 * r)), cy - 5 + ((i * 5) % 10), i % 2 ? "#ffdbe6" : "#ffc2d4");
 };
-const house = (L, x, base, w, h, roof, roofD, wall, wallD, door, t, G = null) => {
-  const rh = Math.round(w * 0.42);
-  L.rect(x, base - h, w, h, wall); L.rect(x + w - 3, base - h, 3, h, wallD);
-  for (let j = 0; j < rh; j++) { const i = Math.round((j * (w / 2)) / rh); L.rect(x - 2 + (w / 2 - i), base - h - rh + j, 2 * i + 4, 1, j % 3 === 2 ? roofD : roof); }
-  L.rect(x - 2, base - h, w + 4, 1, roofD);
-  const d = Math.floor(x + w / 2 - 3); L.round(d, base - 10, 6, 10, door, 1); L.rect(d, base - 2, 6, 2, door); L.px(d + 4, base - 5, "#ffd86b");
-  for (const wx of [x + 3, x + w - 8]) { const W = G || L; W.rect(wx, base - h + 4, 5, 5, t.win); L.rect(wx - 1, base - h + 9, 7, 1, roofD); if (G) { G.rect(wx + 2, base - h + 4, 1, 5, roofD); } else L.rect(wx + 2, base - h + 4, 1, 5, roofD); }
-  heart(L, d - 0, base - h - Math.round(rh * 0.45), "#fff0f5");
-};
+const CAT = `
+.w.....w......
+.ww...ww....w.
+.wwwwwww...ww.
+.wkwwwkw...w..
+.wwwnwww..ww..
+..wwwwwwwwww..
+..wwwwwwwwww..
+..ww.ww.www...`;
+const flower = (L, x, y, c) => { L.rect(x - 1, y - 2, 3, 5, c); L.rect(x - 2, y - 1, 5, 3, c); L.px(x, y, c === "#ffd86b" ? "#d6567a" : "#ffd86b"); L.rect(x, y + 3, 1, 1, "#6fae7c"); L.rect(x + 1, y + 3, 2, 1, "#6fae7c"); };
 
-/* ---------- 1. banner: vila ---------- */
+/* ---------- 1. banner: jardim de cerejeiras ---------- */
 for (const [name, t] of Object.entries(T)) {
   const W = 280, H = 100, dark = name === "dark", L = new Layer(W, H), st = [new Layer(W, H, "bl"), new Layer(W, H, "bl", "animation-delay:-1.4s")], C = new Layer(W, H, "cl"), G = new Layer(W, H);
   const bands = [0, 22, 44, 62, H]; for (let b = 0; b < 4; b++) L.rect(0, bands[b], W, bands[b + 1] - bands[b], t.sky[b]);
   for (let b = 1; b < 4; b++) for (let x = 0; x < W; x += 2) { L.px(x, bands[b] - 1, t.sky[b]); L.px(x + 1, bands[b], t.sky[b - 1]); }
-  if (dark) { L.disc(252, 17, 9, "#fff3c9"); L.disc(256, 14, 8, t.sky[0]); for (let i = 0; i < 34; i++) st[i % 2].px((i * 83) % W, (i * 29) % 56, i % 3 ? "#ffe3ec" : "#ffd86b"); }
-  else { L.disc(252, 17, 9, "#fff3c9"); L.disc(252, 17, 7, "#ffe08a"); }
+  if (dark) { L.disc(258, 24, 9, "#fff3c9"); L.disc(262, 21, 8, t.sky[0]); for (let i = 0; i < 34; i++) st[i % 2].px((i * 83) % W, (i * 29) % 56, i % 3 ? "#ffe3ec" : "#ffd86b"); }
+  else { L.disc(258, 24, 9, "#fff3c9"); L.disc(258, 24, 7, "#ffe08a"); }
   for (const [x, y] of [[14, 12], [206, 48], [36, 46]]) { C.round(x, y + 4, 26, 5, t.cloud, 2); C.disc(x + 9, y + 4, 4, t.cloud); C.disc(x + 16, y + 3, 5, t.cloud); }
-  for (let x = 0; x < W; x++) { const a = Math.round(76 + 3 * Math.sin(x / 27)), b = Math.round(87 + 2 * Math.sin(x / 19 + 2)); L.rect(x, a, 1, H - a, t.hill); L.rect(x, b, 1, H - b, t.hill2); }
-  tree(L, 16, 84, 10); tree(L, 108, 82, 8); tree(L, 176, 83, 9); tree(L, 264, 84, 10);
-  house(L, 34, 86, 26, 17, "#f25c7a", "#b3264a", "#fff5f8", "#f3d9e2", "#f29bb5", t); house(L, 74, 88, 22, 15, "#b79cf2", "#8b6fce", "#fdf3ff", "#e5d6f2", "#f25c7a", t);
-  house(L, 126, 87, 30, 19, "#ff9dbb", "#d6567a", "#fff5f8", "#f3d9e2", "#b3264a", t); house(L, 194, 87, 22, 15, "#f2b36b", "#c98545", "#fff8ec", "#efdfc6", "#f25c7a", t); house(L, 230, 88, 24, 16, "#8ecbf0", "#5a9fcb", "#f8fcff", "#dbe8f1", "#f29bb5", t);
-  for (const x of [66, 118, 164, 222]) { L.rect(x, 78, 1, 13, dark ? "#2a1a33" : "#9b3a52"); L.rect(x - 1, 74, 3, 4, dark ? "#ffd86b" : "#fff3c9"); L.rect(x - 1, 73, 3, 1, dark ? "#2a1a33" : "#9b3a52"); }
-  for (let x = 0; x < W; x++) { const y = Math.round(92 + 1.6 * Math.sin(x / 15)); L.rect(x, y, 1, 4, (x >> 2) % 3 ? t.path : t.hill); }
-  for (let i = 0; i < 22; i++) { const x = (i * 47) % W; L.px(x, 98, i % 2 ? "#ffd86b" : "#ffffff"); }
+  const far = dark ? "#432647" : "#fbc3d2", ground = (x) => Math.round(84 + 3 * Math.sin(x / 31 + 1));
+  for (let x = 0; x < W; x++) { const a = Math.round(68 + 6 * Math.sin(x / 24 + 0.6)), b = Math.round(77 + 4 * Math.sin(x / 36 + 3)), g = ground(x); L.rect(x, a, 1, H - a, far); L.rect(x, b, 1, H - b, t.hill); L.rect(x, g, 1, H - g, t.hill2); }
+  for (const [x, r] of [[60, 6], [92, 5], [186, 5], [216, 6]]) tree(L, x, Math.round(80 + 4 * Math.sin(x / 36 + 3)), r);
+  for (const [x, r] of [[20, 13], [122, 8], [160, 9], [256, 13]]) tree(L, x, ground(x) + 4, r);
+  for (let i = 0; i < 16; i++) { const x = 6 + ((i * 53) % (W - 12)); flower(L, x, ground(x) + 4 + (i % 3) * 2, ["#ffffff", "#ff8fab", "#ffd86b", "#d9c2ff"][i % 4]); }
+  L.sprite(CAT, 134, ground(140) - 4, { w: "#f2b36b", k: "#4a2a35", n: "#b3264a" });
+  const hs = [[44, 50], [104, 60], [178, 58], [232, 50]].map(([x, y], i) => { const l = new Layer(W, H, "fl", `animation-delay:-${i * 0.8}s`); heart(l, x, y, i % 2 ? "#ff8fab" : "#f25c7a", "#ffffff"); return l; });
   const s = "olá, eu sou a Evelyn!", x = Math.round((W - tw(s, 2)) / 2);
   for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [2, 2], [1, 2], [2, 1]]) G.text(s, x + dx, 14 + dy, t.shadow, 2);
   G.text(s, x, 14, t.hot, 2);
   const sub = "software engineer · ai engineer", sw = tw(sub); G.round((W - sw) / 2 - 6, 37, sw + 12, 13, t.edge); G.round((W - sw) / 2 - 5, 38, sw + 10, 11, t.card); G.ctext(sub, W / 2, 40, t.ink);
-  bow(G, 134, 2);
-  save(`banner-${name}`, W, H, [L, ...st, C, ...petals(W, H, 9), G], s + " " + sub);
+  bow(G, (W - sw) / 2 - 12, 33);
+  save(`banner-${name}`, W, 88, [L, ...st, C, ...hs, ...petals(W, H, 9), G], s + " " + sub, 3, 10);
 }
 
 /* ---------- 2. mini-quarto isométrico ---------- */
@@ -207,15 +208,6 @@ const GIRL = `
 ....ss..ss.....
 ....ss..ss.....
 ....rr..rr.....`;
-const CAT = `
-.w.....w......
-.ww...ww....w.
-.wwwwwww...ww.
-.wkwwwkw...w..
-.wwwnwww..ww..
-..wwwwwwwwww..
-..wwwwwwwwww..
-..ww.ww.www...`;
 for (const [name, t] of Object.entries(T)) {
   const W = 280, H = 172, S = 96, ox = 140, oy = 66, WH = 56, dark = name === "dark";
   const P = (x, y, z = 0) => [ox + x - y, oy + (x + y) / 2 - z], L = new Layer(W, H);
@@ -259,17 +251,26 @@ for (const [name, t] of Object.entries(T)) {
 
 /* ---------- 3. cards ---------- */
 const win = (L, t, title) => { const { W, H } = L; L.round(0, 0, W, H, t.edge, 3); L.round(1, 1, W - 2, H - 2, t.card, 2); L.rect(2, 2, W - 4, 12, t.bar); L.rect(1, 14, W - 2, 1, t.edge); L.text(title, 7, 4, t.ink); ["#ffd86b", "#b79cf2", "#f25c7a"].forEach((c, i) => L.round(W - 28 + i * 8, 5, 6, 6, c, 1)); };
-const lines = (file, title, rows, alt) => { for (const [n, t] of Object.entries(T)) { const L = new Layer(280, 20 + rows.length * 14 + 2, ""); win(L, t, title); rows.forEach(([k, v], i) => { const y = 21 + i * 14; heart(L, 8, y + 1, t.hot, "#ffffff"); L.text(k, 20, y, t.hot); L.text(v, 74, y, t.ink, 1, 274); }); save(`${file}-${n}`, L.W, L.H, [L], alt); } };
-lines("sobre", "sobre-mim.txt", [["quem", "Evelyn, software & ai engineer"], ["onde", "Brasil"], ["foco", "LLMs, RAG, MCP e design systems"], ["amo", "interfaces bonitas e performance"], ["também", "arquitetura de projetos"], ["fato", "todo código merece um lacinho"]], "sobre mim");
-lines("agora", "agora-mesmo.log", [["criando", "experiências com LLMs, RAG e MCP"], ["cuidando", "da vila da Evelyn, meu portfólio"], ["sempre", "aprendendo algo novo"]], "agora mesmo");
-{ const cats = [["front-end", ["Next.js", "React", "TypeScript", "Tailwind", "Figma"]], ["back-end", ["Node.js", "Java", "PHP", "AWS", "Docker"]], ["ia", ["LLMs", "RAG", "MCP"]]], dots = ["#f25c7a", "#b79cf2", "#f2b36b"];
-  for (const [n, t] of Object.entries(T)) { const L = new Layer(280, 74); win(L, t, "caixinha-de-ferramentas"); cats.forEach(([c, it], i) => { const y = 19 + i * 18; heart(L, 7, y + 4, dots[i], "#ffffff"); L.text(c, 17, y + 3, t.ink); let x = 64; for (const s of it) { const w = tw(s) + 9; if (x + w > 276) throw new Error("chip " + s); L.round(x, y, w, 14, t.chipE, 1); L.round(x + 1, y + 1, w - 2, 11, t.chip, 1); L.text(s, x + 5, y + 3, t.ink); x += w + 3; } }); save(`ferramentas-${n}`, 280, 74, [L], "ferramentas"); } }
+const CW = 190, CH = 117; // mesma proporção do quarto, para ficarem lado a lado
+for (const [n, t] of Object.entries(T)) {
+  const S = new Layer(CW, CH); win(S, t, "sobre-mim.txt");
+  ["software & ai engineer", "Brasil", "LLMs, RAG e MCP", "design systems", "interfaces bonitas", "performance e arquitetura", "todo código merece um lacinho"].forEach((v, i) => { heart(S, 8, 20 + i * 13, t.hot, "#ffffff"); S.text(v, 20, 19 + i * 13, t.ink, 1, CW - 4); });
+  save(`sobre-${n}`, CW, CH, [S], "sobre mim");
+  const A = new Layer(CW, CH); win(A, t, "agora-mesmo.log");
+  [["criando", "experiências com LLMs, RAG e MCP"], ["explorando", "design systems e interfaces"], ["sempre", "aprendendo algo novo"]].forEach(([k, v], i) => { const y = 22 + i * 31; heart(A, 8, y + 1, t.hot, "#ffffff"); A.text(k, 20, y, t.hot); A.text(v, 20, y + 12, t.ink, 1, CW - 2); });
+  save(`agora-${n}`, CW, CH, [A], "agora mesmo");
+  const L = new Layer(CW, CH); win(L, t, "caixinha-de-ferramentas");
+  [["Next.js", "React", "TypeScript"], ["Tailwind", "Figma", "Node.js"], ["Java", "PHP", "AWS", "Docker"], ["LLMs", "RAG", "MCP"]].forEach((row, i) => {
+    const y = 20 + i * 23, pad = 13, ws = row.map((r) => tw(r) + pad); let x = Math.round((CW - ws.reduce((p, q) => p + q, 0) - 5 * (row.length - 1)) / 2);
+    row.forEach((r, j) => { L.round(x, y, ws[j], 17, t.chipE, 2); L.round(x + 1, y + 1, ws[j] - 2, 14, t.chip, 1); L.text(r, x + Math.floor(pad / 2), y + 4, t.ink, 1, CW - 3); x += ws[j] + 5; }); });
+  save(`ferramentas-${n}`, CW, CH, [L], "ferramentas");
+}
 
 /* ---------- 4. projetos ---------- */
 const ring = (L, cx, cy, r, c) => { for (let a = 0; a < 360; a += 3) L.px(Math.round(cx + r * Math.cos((a * Math.PI) / 180)), Math.round(cy + r * Math.sin((a * Math.PI) / 180)), c); };
 const line = (L, x1, y1, x2, y2, c) => { const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)); for (let i = 0; i <= n; i++) { const x = Math.round(x1 + ((x2 - x1) * i) / n), y = Math.round(y1 + ((y2 - y1) * i) / n); L.rect(x, y, 2, 1, c); } };
 const proj = {
-  vila: ["Vila da Evelyn", ["meu portfólio em", "forma de vila 3D"], "Next.js · TypeScript", (L, t) => { L.rect(4, 48, 102, 8, t.hill); tree(L, 18, 53, 8); tree(L, 93, 53, 8); house(L, 42, 53, 26, 16, "#f25c7a", "#b3264a", "#fff5f8", "#f3d9e2", "#f29bb5", t); }],
+  portfolio: ["Portfólio", ["meu site pessoal", "e projetos"], "Next.js · TypeScript", (L, t) => { L.rect(4, 50, 102, 6, t.hill); L.round(29, 20, 52, 31, "#b3264a", 2); L.rect(31, 22, 48, 26, "#fff5f8"); L.rect(31, 22, 48, 5, "#ff9dbb"); for (let i = 0; i < 3; i++) L.px(33 + i * 2, 24, "#ffffff"); heart(L, 36, 31, "#f25c7a", "#ffffff"); [[47, 31, 26, "#d6567a"], [47, 34, 20, "#ffc2d4"], [47, 37, 23, "#ffc2d4"]].forEach(([x, y, w, c]) => L.rect(x, y, w, 1, c)); for (const [x, c] of [[35, "#d9c2ff"], [49, "#ffe08a"], [63, "#ffb6c9"]]) L.rect(x, 41, 11, 5, c); L.rect(23, 51, 64, 3, "#ffc2d4"); L.rect(23, 53, 64, 1, "#d6567a"); L.rect(50, 51, 10, 1, "#d6567a"); }],
   bikcraft: ["Bikcraft", ["site de bicicletas", "elétricas"], "HTML · CSS · JS", (L, t) => { L.rect(4, 50, 102, 6, t.hill); for (const x of [38, 72]) { ring(L, x, 41, 9, t.ink); ring(L, x, 41, 8, t.ink); L.rect(x - 1, 40, 2, 2, "#ffd86b"); } const c = "#f25c7a"; line(L, 38, 41, 47, 28, c); line(L, 47, 28, 65, 28, c); line(L, 65, 28, 54, 41, c); line(L, 54, 41, 38, 41, c); line(L, 54, 41, 46, 25, c); line(L, 72, 41, 64, 23, c); L.rect(42, 23, 9, 2, t.ink); L.rect(62, 21, 7, 2, t.ink); L.round(52, 31, 8, 5, "#ffd86b", 1); }],
   lune: ["Lune", ["projeto de", "interface"], "UI design · Figma", (L, t) => { L.rect(4, 17, 102, 39, "#2b1d45"); L.disc(55, 36, 13, "#fff3c9"); L.disc(61, 32, 11, "#2b1d45"); for (let i = 0; i < 16; i++) L.px(8 + ((i * 37) % 95), 20 + ((i * 11) % 33), i % 3 ? "#ffc2d6" : "#ffd86b"); bow(L, 60, 34); }],
 };
@@ -278,9 +279,9 @@ for (const [id, [title, desc, tag, art]] of Object.entries(proj)) for (const [n,
 }
 
 /* ---------- 5. títulos, botões, rodapé (servem nos dois modos) ---------- */
-for (const [f, s] of Object.entries({ sobre: "sobre mim", ferramentas: "minha caixinha de ferramentas", projetos: "projetos em destaque", agora: "agora mesmo", cantinho: "meu cantinho no github", conversar: "vamos conversar?" })) {
+for (const [f, s] of Object.entries({ projetos: "projetos em destaque", cantinho: "meu cantinho no github" })) {
   const w = tw(s) + 44, L = new Layer(w, 17); L.round(0, 1, w, 15, "#b3264a", 2); L.round(1, 2, w - 2, 12, "#ffc2d4", 2); L.rect(3, 3, w - 6, 1, "#fff0f5"); bow(L, 4, 4); L.text(s, 22, 5, "#8a2f47"); heart(L, w - 13, 6, "#f25c7a", "#ffffff"); save("titulo-" + f, w, 17, [L], s, 2);
 }
-for (const [f, s, a, b] of [["portfolio", "visitar a vila", "#f25c7a", "#b3264a"], ["linkedin", "linkedin", "#a184e6", "#7557bb"], ["email", "mandar cartinha", "#d6567a", "#9b3a52"]]) { const w = tw(s) + 28, L = new Layer(w, 20); L.round(0, 0, w, 20, b, 2); L.round(1, 1, w - 2, 15, a, 2); L.rect(3, 2, w - 6, 1, "#ffc2d4"); heart(L, 7, 6, "#ffffff"); L.text(s, 19, 5, "#ffffff"); save("botao-" + f, w, 20, [L], s, 2); }
-for (const [n, t] of Object.entries(T)) { const W = 280, H = 44, L = new Layer(W, H); for (let x = 0; x < W; x++) { const y = Math.round(25 + 2 * Math.sin(x / 22)); L.rect(x, y, 1, H - y, t.hill); L.rect(x, y + 9, 1, H, t.hill2); } for (const x of [14, 40, 238, 264]) tree(L, x, 33, 8 + (x % 3)); for (let x = 58; x < 224; x += 12) { L.rect(x, 24, 3, 10, "#fff5f8"); L.px(x + 1, 23, "#fff5f8"); } L.rect(56, 27, 168, 2, "#fff5f8"); const s = "obrigada pela visita, volte sempre!"; L.ctext(s, 140, 9, t.hot); bow(L, 133, 24); save(`rodape-${n}`, W, H, [L, ...petals(W, H, 5)], s); }
+for (const [f, s, a, b] of [["portfolio", "portfólio", "#f25c7a", "#b3264a"], ["linkedin", "linkedin", "#a184e6", "#7557bb"], ["email", "mandar cartinha", "#d6567a", "#9b3a52"]]) { const w = tw(s) + 28, L = new Layer(w, 20); L.round(0, 0, w, 20, b, 2); L.round(1, 1, w - 2, 15, a, 2); L.rect(3, 2, w - 6, 1, "#ffc2d4"); heart(L, 7, 6, "#ffffff"); L.text(s, 19, 5, "#ffffff"); save("botao-" + f, w, 20, [L], s, 2); }
+for (const [n, t] of Object.entries(T)) { const W = 280, H = 44, L = new Layer(W, H); for (let x = 0; x < W; x++) { const y = Math.round(25 + 2 * Math.sin(x / 22)); L.rect(x, y, 1, H - y, t.hill); L.rect(x, y + 9, 1, H, t.hill2); } for (const x of [14, 40, 238, 264]) tree(L, x, 33, 8 + (x % 3)); for (let i = 0; i < 13; i++) flower(L, 62 + i * 13, 30 + (i % 3) * 3, ["#ffffff", "#ff8fab", "#ffd86b", "#d9c2ff"][i % 4]); const s = "obrigada pela visita, volte sempre!"; L.ctext(s, 140, 9, t.hot); save(`rodape-${n}`, W, H, [L, ...petals(W, H, 5)], s); }
 console.log("ok");
