@@ -1,81 +1,40 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffdde3,50:ffc2d4,100:ffb6c1&height=210&section=header&text=ol%C3%A1%2C%20eu%20sou%20a%20Evelyn!&fontSize=42&fontColor=9b3a52&fontAlignY=36&desc=software%20engineer%20%C2%B7%20ai%20engineer&descSize=17&descAlignY=56&descColor=9b3a52&animation=twinkling" width="100%" alt="header"/>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/banner-dark.svg"><img src="./assets/pixel/banner-light.svg" width="100%" alt="olá, eu sou a Evelyn! software engineer e ai engineer"></picture>
 
-<a href="https://github.com/evymelo"><img src="https://readme-typing-svg.demolab.com?font=Quicksand&weight=600&size=22&duration=3000&pause=900&color=D6567A&center=true&vCenter=true&width=560&lines=transformando+c%C3%B3digo+em+experi%C3%AAncias+%F0%9F%8C%B8;construindo+com+LLMs%2C+RAG+e+MCP+%E2%9C%A8;interfaces+bonitas+%2B+arquitetura+s%C3%B3lida+%F0%9F%8E%80;sempre+aprendendo+algo+novo+%F0%9F%92%97" alt="typing"/></a>
+<h3><img src="./assets/pixel/titulo-sobre.svg" alt="sobre mim"></h3>
 
-<img src="https://komarev.com/ghpvc/?username=evymelo&color=ff8fab&style=for-the-badge&label=visitas+fofas" alt="visitas"/>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/quarto-dark.svg"><img src="./assets/pixel/quarto-light.svg" width="100%" alt="mini-quarto em pixel com cama, estante, computador, cerejeira, uma gatinha e os blocos LLM, RAG e MCP"></picture>
 
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/sobre-dark.svg"><img src="./assets/pixel/sobre-light.svg" width="100%" alt="Evelyn, software e ai engineer, no Brasil. Foco: LLMs, RAG, MCP e design systems. Amo interfaces bonitas, performance e arquitetura de projetos. Fato: todo código merece um lacinho."></picture>
 
----
+<h3><img src="./assets/pixel/titulo-ferramentas.svg" alt="minha caixinha de ferramentas"></h3>
 
-### ♡ sobre mim
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/ferramentas-dark.svg"><img src="./assets/pixel/ferramentas-light.svg" width="100%" alt="Front-end: Next.js, React, TypeScript, Tailwind e Figma. Back-end: Node.js, Java, PHP, AWS e Docker. IA: LLMs, RAG e MCP."></picture>
 
-```js
-const evelyn = {
-  role:      ["Software Engineer", "AI Engineer"],
-  location:  "Brasil 🇧🇷",
-  focus:     ["LLMs", "RAG", "MCP", "design systems"],
-  loves:     ["interfaces bonitas", "arquitetura de projetos", "performance"],
-  funFact:   "todo código merece um lacinho 🎀",
-};
-```
+<h3><img src="./assets/pixel/titulo-projetos.svg" alt="projetos em destaque"></h3>
 
----
+<a href="https://portfolio-evelyn-melo.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/projeto-vila-dark.svg"><img src="./assets/pixel/projeto-vila-light.svg" width="32%" alt="Vila da Evelyn: meu portfólio em forma de vila 3D, com Next.js e TypeScript"></picture></a>
+<a href="https://bikcraft-bicicletas-eletricas.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/projeto-bikcraft-dark.svg"><img src="./assets/pixel/projeto-bikcraft-light.svg" width="32%" alt="Bikcraft: site de bicicletas elétricas, com HTML, CSS e JavaScript"></picture></a>
+<a href="https://www.figma.com/design/UcQu23QxMeOFX2xY9Fb5ZW/Lune"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/projeto-lune-dark.svg"><img src="./assets/pixel/projeto-lune-light.svg" width="32%" alt="Lune: projeto de interface no Figma"></picture></a>
 
-### ♡ front-end
+<h3><img src="./assets/pixel/titulo-agora.svg" alt="agora mesmo"></h3>
 
-![Next.js](https://img.shields.io/badge/Next.js-ffb6c1?style=for-the-badge&logo=next.js&logoColor=9b3a52)
-![React](https://img.shields.io/badge/React-ffc2d4?style=for-the-badge&logo=react&logoColor=9b3a52)
-![TypeScript](https://img.shields.io/badge/TypeScript-ffdde3?style=for-the-badge&logo=typescript&logoColor=9b3a52)
-![Tailwind](https://img.shields.io/badge/Tailwind-ffb6c1?style=for-the-badge&logo=tailwind-css&logoColor=9b3a52)
-![Figma](https://img.shields.io/badge/Figma-ffc2d4?style=for-the-badge&logo=figma&logoColor=9b3a52)
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/agora-dark.svg"><img src="./assets/pixel/agora-light.svg" width="100%" alt="Criando experiências com LLMs, RAG e MCP, cuidando da vila da Evelyn e sempre aprendendo algo novo."></picture>
 
-### ♡ back-end & infra
+<h3><img src="./assets/pixel/titulo-cantinho.svg" alt="meu cantinho no github"></h3>
 
-![Node.js](https://img.shields.io/badge/Node.js-ffdde3?style=for-the-badge&logo=node.js&logoColor=9b3a52)
-![Java](https://img.shields.io/badge/Java-ffb6c1?style=for-the-badge&logo=openjdk&logoColor=9b3a52)
-![PHP](https://img.shields.io/badge/PHP-ffc2d4?style=for-the-badge&logo=php&logoColor=9b3a52)
-![AWS](https://img.shields.io/badge/AWS-ffdde3?style=for-the-badge&logo=amazonwebservices&logoColor=9b3a52)
-![Docker](https://img.shields.io/badge/Docker-ffb6c1?style=for-the-badge&logo=docker&logoColor=9b3a52)
+<img src="https://raw.githubusercontent.com/evymelo/evymelo/output/langs-card.svg" width="49%" alt="linguagens mais usadas">
+<img src="https://raw.githubusercontent.com/evymelo/evymelo/output/contrib-card.svg" width="49%" alt="atividade no GitHub">
 
-### ♡ inteligência artificial
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/evymelo/evymelo/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/evymelo/evymelo/output/snake.svg" width="100%" alt="cobrinha comendo minhas contribuições"></picture>
 
-![LLMs](https://img.shields.io/badge/LLMs-ffc2d4?style=for-the-badge&logo=sparkfun&logoColor=9b3a52)
-![RAG](https://img.shields.io/badge/RAG-ffdde3?style=for-the-badge&logo=databricks&logoColor=9b3a52)
-![MCP](https://img.shields.io/badge/MCP-ffb6c1?style=for-the-badge&logo=modelcontextprotocol&logoColor=9b3a52)
+<h3><img src="./assets/pixel/titulo-conversar.svg" alt="vamos conversar?"></h3>
 
----
+<a href="https://portfolio-evelyn-melo.vercel.app/"><img src="./assets/pixel/botao-portfolio.svg" alt="visitar meu portfólio"></a>
+<a href="https://linkedin.com/in/evelyn-m-430880275"><img src="./assets/pixel/botao-linkedin.svg" alt="LinkedIn"></a>
+<a href="mailto:evyszf@gmail.com"><img src="./assets/pixel/botao-email.svg" alt="mandar e-mail"></a>
 
-<div align="center">
-
-### ♡ meu cantinho no github
-
-<table>
-<tr>
-<td width="50%"><img src="https://github-readme-stats.vercel.app/api?username=evymelo&show_icons=true&include_all_commits=true&count_private=true&hide_border=false&bg_color=fff5f7&title_color=d6567a&icon_color=ff8fab&text_color=9b3a52&border_color=ffc2d4&border_radius=12" width="100%" alt="stats"/></td>
-<td width="50%"><img src="https://streak-stats.demolab.com?user=evymelo&background=FFF5F7&border=FFC2D4&stroke=FFC2D4&ring=D6567A&fire=FF8FAB&currStreakLabel=D6567A&sideLabels=9B3A52&currStreakNum=9B3A52&sideNums=9B3A52&dates=C27A8E&border_radius=12" width="100%" alt="streak"/></td>
-</tr>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/evymelo/evymelo/output/langs-card.svg" width="100%" alt="linguagens"/></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/evymelo/evymelo/output/contrib-card.svg" width="100%" alt="atividade"/></td>
-</tr>
-</table>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/evymelo/evymelo/output/snake-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/evymelo/evymelo/output/snake.svg" alt="cobrinha comendo minhas contribuições"/>
-</picture>
-
----
-
-### ♡ vamos conversar?
-
-[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-d6567a?style=for-the-badge&logo=vercel&logoColor=fff)](https://portfolio-evelyn-melo.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ffb6c1?style=for-the-badge&logo=linkedin&logoColor=9b3a52)](https://linkedin.com/in/evelyn-m-430880275)
-[![Gmail](https://img.shields.io/badge/Gmail-ffc2d4?style=for-the-badge&logo=gmail&logoColor=9b3a52)](mailto:evyszf@gmail.com)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffb6c1,50:ffc2d4,100:ffdde3&height=110&section=footer&animation=twinkling" width="100%" alt="footer"/>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pixel/rodape-dark.svg"><img src="./assets/pixel/rodape-light.svg" width="100%" alt="obrigada pela visita, volte sempre!"></picture>
 
 </div>
